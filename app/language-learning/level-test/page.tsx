@@ -50,9 +50,8 @@ export default function LevelTestPage() {
     const [cefrLevel, setCefrLevel] = useState<CefrLevel | null>(null);
     const [progress, setProgress] = useState<MeProgressResponse | null>(null);
 
-    // AI answer verification ("Check with AI") — always stubbed off for the Level Test (OQ-2)
+    // AI answer verification ("Check with AI")
     const verification = useAnswerVerification();
-    useKeyboardShortcuts({});
 
     // Test session
     const [attemptId, setAttemptId] = useState('');
@@ -166,6 +165,15 @@ export default function LevelTestPage() {
 
     function handleSend() { handleSubmitAnswer(inputValue); }
 
+    // ── AI answer verification ("Check with AI") ──────────────────────────────
+    function handleAiVerify() {
+        if (!currentExercise || !submissionState || !cefrLevel) return;
+        verification.verify({ exerciseId: currentExercise.id, userAnswer: inputValue, sessionId: attemptId, cefrLevel });
+    }
+
+    const aiVerifyVisible = !!submissionState && verification.phase === null && currentExercise?.type === 'translation_active' && !submissionState.isCorrect;
+    useKeyboardShortcuts({ onCheckWithAi: aiVerifyVisible ? handleAiVerify : undefined });
+
     // ── Continue (single-pass: no retry queue) ────────────────────────────────
     function handleContinue(overrideCorrect?: boolean) {
         if (!submissionState) return;
@@ -272,16 +280,15 @@ export default function LevelTestPage() {
                         )}
                     </div>
 
-                    {/* "Check with AI" is stubbed off (aiVerify always false) — the verify endpoint doesn't yet
-                        accept a level-test attempt id (OQ-2, tracked in #310). */}
                     {submissionState && verification.phase === null && (
                         <ResultSheet
                             ok={submissionState.isCorrect}
                             answer={submissionState.correctAnswer}
                             userAnswer={inputValue}
                             exerciseType={currentExercise.type}
-                            aiVerify={false}
+                            aiVerify={aiVerifyVisible}
                             onContinue={() => handleContinue()}
+                            onAiVerify={handleAiVerify}
                         />
                     )}
                     {submissionState && verification.phase !== null && (

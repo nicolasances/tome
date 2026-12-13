@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react';
 import { renderGoogleButton, googleSignIn } from '@/utils/AuthUtil';
 import { useAuth } from '@/context/AuthContext';
-import { MaskedSvgIcon } from '../components/MaskedSvgIcon';
 
 export function LoginScreen() {
     const { setAuthenticated } = useAuth();

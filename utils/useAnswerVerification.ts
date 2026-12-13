@@ -29,7 +29,7 @@ export interface AnswerVerification {
 
 /**
  * Manages the "Check with AI" translation answer-verification flow used by both
- * Practice and the Module Test. Owns the loading → valid/invalid phase, the AI
+ * Practice, the Module Test and the Level Test. Owns the loading → valid/invalid phase, the AI
  * explanation (for both verdicts), and an abort controller so a verification can be cancelled.
  *
  * On any failure (network error, 409 already-verified, 400 non-translation) the
