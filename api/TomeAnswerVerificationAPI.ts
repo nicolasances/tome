@@ -19,7 +19,7 @@ export class TomeAnswerVerificationAPI {
      * - Only translation_active exercises can be verified; others return 400.
      *
      * @param {VerifyAnswerInput} input - The exercise, the learner's answer, the
-     *        owning session (practice session id or module-test attempt id), the
+     *        owning session (practice session id, module-test attempt id or level-test attempt id), the
      *        learner's CEFR level, and an optional abort signal.
      *
      * @returns {Promise<VerifyAnswerResponse>} The verdict and, optionally, the AI
@@ -62,7 +62,7 @@ export class VerifyAnswerError extends Error {
 export interface VerifyAnswerInput {
     exerciseId: string;     // The id of the translation exercise being verified.
     userAnswer: string;     // The learner's raw typed translation.
-    sessionId: string;      // The practice session id (F10) or module-test attempt id (F11) the exercise belongs to.
+    sessionId: string;      // The practice session id (F10), module-test attempt id (F11) or level-test attempt id (F21) the exercise belongs to.
     cefrLevel: string;      // The learner's CEFR level, e.g. "A1".
     signal?: AbortSignal;   // Optional abort signal so an in-flight verification can be cancelled.
 }
