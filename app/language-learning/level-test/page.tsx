@@ -167,7 +167,7 @@ export default function LevelTestPage() {
 
     // ── AI answer verification ("Check with AI") ──────────────────────────────
     function handleAiVerify() {
-        if (!currentExercise || !submissionState) return;
+        if (!currentExercise || !submissionState || !cefrLevel) return;
         verification.verify({ exerciseId: currentExercise.id, userAnswer: inputValue, sessionId: attemptId, cefrLevel });
     }
 
