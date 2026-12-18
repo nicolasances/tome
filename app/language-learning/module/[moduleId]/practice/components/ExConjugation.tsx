@@ -16,8 +16,8 @@ export function ExConjugation({exercise, submissionState, inputValue, onInputCha
     const submitted = submissionState !== null;
     const canSend = inputValue.trim().length > 0 && !isSubmitting;
 
-    // The prompt format for conjugation_drill is expected to be the infinitive form.
-    // promptTranslation is the English gloss.
+    // The prompt format for conjugation_drill is "infinitive | tense | subject".
+    // promptTranslation is the English gloss of the infinitive (null when not available).
     const extractComponents = () => {
         const components = exercise.prompt.split("|");
 
@@ -30,12 +30,14 @@ export function ExConjugation({exercise, submissionState, inputValue, onInputCha
         }
     }
 
+    const {verb, tense, subject} = extractComponents();
+
     return (
         <div className="flex flex-1 flex-col items-stretch">
             {/* Verb chip */}
             <div className="flex justify-center mt-8">
                 <div className="inline-flex items-center gap-2 border border-cyan-300 rounded-full px-4 py-2">
-                    <span className="text-base font-bold text-black">{exercise.prompt}</span>
+                    <span className="text-base font-bold text-black">{verb}</span>
                     {exercise.promptTranslation && (
                         <span className="text-sm text-black/50">{exercise.promptTranslation}</span>
                     )}
@@ -46,10 +48,10 @@ export function ExConjugation({exercise, submissionState, inputValue, onInputCha
             <div className="flex items-center justify-center gap-4 mt-8">
                 <div className="text-center">
                     <p className="text-sm font-semibold uppercase tracking-widest text-black/50 mb-1">Subject</p>
-                    <p className="text-2xl font-bold text-black">{extractComponents().subject}</p>
+                    <p className="text-2xl font-bold text-black">{subject}</p>
                 </div>
                 <div className="text-center">
-                    <p className="text-sm font-semibold uppercase tracking-widest text-black/50 mb-1">{extractComponents().tense}</p>
+                    <p className="text-sm font-semibold uppercase tracking-widest text-black/50 mb-1">{tense}</p>
                     {submitted ? (
                         <AnswerBox text={inputValue} ok={submissionState.isCorrect} big />
                     ) : (
