@@ -116,7 +116,7 @@ export interface Exercise {
     type: ExerciseType;
     /** The question / sentence shown to the user (Danish for most types; English for translation_active) */
     prompt: string;
-    /** English translation of the Danish prompt; null for translation_active, sentence_reorder, conjugation_drill */
+    /** English translation of the Danish prompt; null for translation_active, sentence_reorder. For conjugation_drill it is the English gloss of the infinitive only (e.g. "to reach an agreement"); null when unavailable */
     promptTranslation: string | null;
     /** Canonical correct answer — shown in ResultSheet feedback */
     answer: string;
